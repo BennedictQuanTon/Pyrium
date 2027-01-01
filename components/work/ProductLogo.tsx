@@ -11,26 +11,37 @@ type Props = {
 const TEXT = { sm: "text-[19px]", md: "text-[24px]", lg: "text-[34px]" };
 const MARK = { sm: "size-7", md: "size-8", lg: "size-11" };
 const IGNIS = { sm: "h-[18px]", md: "h-[22px]", lg: "h-[32px]" };
+const WORDMARK = { sm: "h-[24px]", md: "h-[30px]", lg: "h-[44px]" };
+const WEAT = { sm: "h-[30px]", md: "h-[38px]", lg: "h-[54px]" };
+
+/** Products whose whole lockup is one SVG from their repository. */
+const LOCKUPS: Partial<
+  Record<ProductSlug, { name: string; file: string; height: Record<"sm" | "md" | "lg", string> }>
+> = {
+  ignis: { name: "IGNIS", file: "ignis-wordmark", height: IGNIS },
+  alodi: { name: "Alodi", file: "alodi-wordmark", height: WORDMARK },
+  diola: { name: "Diola", file: "diola-wordmark", height: WORDMARK },
+  weat: { name: "Weat", file: "weat-logo", height: WEAT },
+};
 
 /**
  * Each product's own lockup, taken from its repository: the Weatherise mark (favicon.svg) with
  * its sans wordmark, The Lantern's lantern glyph with its Libre Baskerville name, the IGNIS
- * wordmark with its yellow flame, and Unfound's open-arch pin with its lowercase name. Lean
- * Inference has no repository logo, so it gets a plain wordmark with stepping-down bars.
+ * wordmark with its yellow flame, the Alodi and Diola wordmarks, Weat's pot and script, and
+ * Unfound's open-arch pin with its lowercase name. Two have no logo in their repository: Lean
+ * Inference gets a plain wordmark with stepping-down bars, ArchitectureLab its own heading font
+ * beside three linked nodes.
  */
 export function ProductLogo({ slug, size = "md", tone = "dark", className = "" }: Props) {
   const ink = tone === "light" ? "text-snow" : "text-[#111111]";
-  if (slug === "ignis") {
+  const lockup = LOCKUPS[slug];
+  if (lockup) {
     return (
-      // biome-ignore lint/performance/noImgElement: the product's own SVG wordmark
+      // biome-ignore lint/performance/noImgElement: the product's own SVG lockup
       <img
-        src={
-          tone === "light"
-            ? "/work/logos/ignis-wordmark-reverse.svg"
-            : "/work/logos/ignis-wordmark.svg"
-        }
-        alt="IGNIS"
-        className={`block w-auto ${IGNIS[size]} ${className}`}
+        src={`/work/logos/${lockup.file}${tone === "light" ? "-reverse" : ""}.svg`}
+        alt={lockup.name}
+        className={`block w-auto ${lockup.height[size]} ${className}`}
       />
     );
   }
@@ -72,6 +83,31 @@ export function ProductLogo({ slug, size = "md", tone = "dark", className = "" }
           style={{ fontFamily: "var(--font-baskerville)" }}
         >
           The Lantern
+        </span>
+      </span>
+    );
+  }
+  if (slug === "architecturelab") {
+    return (
+      <span className={`inline-flex items-center gap-2.5 ${ink} ${className}`}>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          aria-hidden="true"
+          className={MARK[size]}
+        >
+          <path d="M9 6.5h6M6 10v4.5a3 3 0 0 0 3 3h6" />
+          <rect x="3" y="3" width="6" height="7" rx="1.2" />
+          <rect x="15" y="3" width="6" height="7" rx="1.2" />
+          <rect x="15" y="14" width="6" height="7" rx="1.2" />
+        </svg>
+        <span
+          className={`font-bold tracking-[-0.01em] ${TEXT[size]}`}
+          style={{ fontFamily: "var(--font-baskerville)" }}
+        >
+          ArchitectureLab
         </span>
       </span>
     );

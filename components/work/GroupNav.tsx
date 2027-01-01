@@ -57,9 +57,9 @@ export function GroupNav({ items, label }: { items: Item[]; label: string }) {
 
   return (
     <nav aria-label={label} className="page-width z-20 md:sticky md:top-[88px]">
-      <ul className="glass glass-strong grid grid-cols-2 gap-1 rounded-[22px] p-1.5 md:grid-cols-4">
+      <ul className="glass glass-strong grid grid-cols-2 gap-1 rounded-[22px] p-1.5 md:grid-cols-5">
         {items.map((item, index) => (
-          <li key={item.id}>
+          <li key={item.id} className="odd:last:col-span-2 md:odd:last:col-span-1">
             <a
               href={`#group-${item.id}`}
               aria-current={current === item.id}

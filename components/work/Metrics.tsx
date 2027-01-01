@@ -5,8 +5,8 @@ import type { Product } from "@/content/types";
 type Labels = Copy["showcase"];
 
 /**
- * The three outputs every product reports — who tested it, the money it is expected to save,
- * its core result — as three tiles. The saving tile is tinted and estimates carry a numbered
+ * The three outputs a product can report — who tested it, the money it is expected to save,
+ * its core result — as three tiles; nothing when the product has no measured outputs. The saving tile is tinted and estimates carry a numbered
  * marker pointing to the note under the product stats.
  */
 export function ProductOutputs({
@@ -18,10 +18,12 @@ export function ProductOutputs({
   labels: Labels;
   size?: "md" | "lg";
 }) {
+  const { outputs } = product;
+  if (!outputs) return null;
   const tiles = [
-    { key: "testers", label: labels.testers, metric: product.outputs.testers },
-    { key: "saving", label: labels.saving, metric: product.outputs.saving },
-    { key: "core", label: labels.core, metric: product.outputs.core },
+    { key: "testers", label: labels.testers, metric: outputs.testers },
+    { key: "saving", label: labels.saving, metric: outputs.saving },
+    { key: "core", label: labels.core, metric: outputs.core },
   ] as const;
   return (
     <dl className="grid gap-2.5 sm:grid-cols-3 md:gap-3">

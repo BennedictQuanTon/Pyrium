@@ -44,7 +44,7 @@ export default async function WorkPage({ params }: Props) {
           </Reveal>
           <ul className="grid gap-4 md:grid-cols-2">
             {groups.map(({ group, products }, index) => (
-              <li key={group}>
+              <li key={group} className="group/cell md:odd:last:col-span-2">
                 <Reveal pop delay={index % 2} className="h-full">
                   <SmartLink
                     href={`/work/industry/${group}`}
@@ -56,7 +56,7 @@ export default async function WorkPage({ params }: Props) {
                         src={products[0].photo}
                         alt=""
                         loading="lazy"
-                        className="photo-soft aspect-[16/7] w-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                        className="photo-soft aspect-[16/7] w-full object-cover md:group-[:last-child:nth-child(odd)]/cell:aspect-[16/4] transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                       />
                     </div>
                     <div className="flex flex-1 flex-col gap-4 p-7 md:p-8">

@@ -124,10 +124,19 @@ export type Quote = {
   name?: string;
 };
 
-export type ProductSlug = "lantern" | "weatherise" | "ignis" | "unfound" | "inference";
+export type ProductSlug =
+  | "lantern"
+  | "weatherise"
+  | "alodi"
+  | "diola"
+  | "weat"
+  | "ignis"
+  | "unfound"
+  | "inference"
+  | "architecturelab";
 
 /** The industry group a product is shown under. */
-export type ProductGroup = "fnb" | "operations" | "trust" | "infrastructure";
+export type ProductGroup = "fnb" | "retail" | "operations" | "trust" | "infrastructure";
 
 /** A plain-language number: what it means for the people using the product. */
 export type ProductMetric = {
@@ -143,11 +152,16 @@ export type ProductBase = {
   name: string;
   group: ProductGroup;
   event: string;
-  organizers: string;
+  /** Left out when the event's name already says who ran it. */
+  organizers?: string;
   period: string;
   demo: string;
-  github: string;
-  video: { webm?: string; mp4: string; poster: string; background: string };
+  /** "site" when `demo` opens the product's website rather than a demo anyone can use. */
+  demoKind?: "site";
+  /** Left out when the repository is private. */
+  github?: string;
+  /** Without an mp4 the product shows its poster as a still. */
+  video: { webm?: string; mp4?: string; poster: string; background: string };
   /** Open-licence context photo from public/images (see CREDITS.md there). */
   photo: string;
   /** The product's own brand colour, used only as a soft glow behind its film. */
@@ -159,6 +173,8 @@ export type ProductBase = {
 /** Everything about a product that is written in a language. */
 export type ProductText = {
   category: string;
+  /** Replaces the shared event line when it contains words to translate, not just a name. */
+  event?: string;
   /** Who the product is for, in a few words. */
   audience: string;
   /** The business problem it optimizes, in one line. */
@@ -170,19 +186,21 @@ export type ProductText = {
   problem: string;
   solution: string;
   /**
-   * The three outputs every product reports: people who tested it, the money it is expected
+   * The three outputs a product can report: people who tested it, the money it is expected
    * to save, and its core result. Tester counts and savings are team-reported pilot figures;
-   * savings are estimates and marked as such.
+   * savings are estimates and marked as such. Left out when nothing was measured.
    */
-  outputs: { testers: ProductMetric; saving: ProductMetric; core: ProductMetric };
+  outputs?: { testers: ProductMetric; saving: ProductMetric; core: ProductMetric };
   split: { model: string; code: string; human: string };
   process: { title: string; detail: string }[];
   outcomes: string[];
+  /** What is real and what is simulated. Replaces the "measured at the event" note. */
+  standing?: string;
   /** Captions for ProductBase.screens, in the same order. */
   captions: string[];
   photoAlt: string;
   /** Two quotes from pilot testers (drafts until each person approves). */
-  testimonials: [Quote, Quote];
+  testimonials?: [Quote, Quote];
 };
 
 export type Product = ProductBase & ProductText;

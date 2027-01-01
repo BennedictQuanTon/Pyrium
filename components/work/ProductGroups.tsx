@@ -15,10 +15,15 @@ import { TestimonialDeck } from "./TestimonialDeck";
 
 export type Labels = ReturnType<typeof getCopy>["showcase"];
 
+/** What the first button opens: a demo, or the product's website when the app needs a login. */
+export function demoLabel(product: Product, labels: Labels) {
+  return product.demoKind === "site" ? labels.visitSite : labels.tryLive;
+}
+
 /**
  * One product as a balanced pair of columns. One side holds the film, the event it was built at
- * and its three outputs; the other holds what it is, who it serves, the problem it solves, two
- * pilot quotes and the actions. The first product of a group also carries the group's promise.
+ * and its outputs, if it has any; the other holds what it is, who it serves, the problem it
+ * solves, any pilot quotes and the actions. The first product of a group also carries the group's promise.
  * Sides alternate from row to row; nothing pins or scrolls on its own.
  */
 export function ProductPanel({
@@ -41,7 +46,9 @@ export function ProductPanel({
         <div className={`order-2 flex flex-col gap-5 ${flip ? "lg:order-2" : "lg:order-1"}`}>
           <ProductFrame product={product} morph />
           <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-stone">
-            <span className="eyebrow">{labels.recognition}</span>
+            <span className="eyebrow">
+              {product.result || product.outputs ? labels.recognition : labels.event}
+            </span>
             <span>{product.event}</span>
             <span aria-hidden="true">·</span>
             <span className="tabular">{product.period}</span>
@@ -91,7 +98,7 @@ export function ProductPanel({
             </p>
             <p className="text-[15px] leading-[1.6] text-stone md:text-[16px]">{product.oneLine}</p>
           </div>
-          <MobileMore label={labels.more}>
+          <MobileMore label={product.testimonials ? labels.more : labels.moreAudience}>
             <dl className="flex flex-col divide-y divide-ink/[0.07] border-y border-ink/[0.07] text-[14px]">
               <div className="grid grid-cols-[6.5rem_1fr] gap-3 py-3">
                 <dt className="eyebrow pt-[2px]">{labels.builtFor}</dt>
@@ -102,15 +109,17 @@ export function ProductPanel({
                 <dd className="text-ink">{product.solves}</dd>
               </div>
             </dl>
-            <TestimonialDeck
-              quotes={product.testimonials}
-              avatar={product.slug}
-              anonymous={labels.anonymous}
-              label={labels.pilot}
-            />
+            {product.testimonials ? (
+              <TestimonialDeck
+                quotes={product.testimonials}
+                avatar={product.slug}
+                anonymous={labels.anonymous}
+                label={labels.pilot}
+              />
+            ) : null}
           </MobileMore>
           <div className="flex flex-wrap gap-3">
-            <PillButton href={product.demo}>{labels.tryLive}</PillButton>
+            <PillButton href={product.demo}>{demoLabel(product, labels)}</PillButton>
             <PillButton href={`/work/${product.slug}`} variant="ghost">
               {labels.readCase}
             </PillButton>
@@ -157,7 +166,7 @@ function ProductCard({ product, labels }: { product: Product; labels: Labels }) 
           href={product.demo}
           className="relative z-10 rounded-full bg-signal px-4 py-2 text-[13px] font-medium text-snow"
         >
-          {labels.tryLive} ↗
+          {demoLabel(product, labels)} ↗
         </SmartLink>
       </div>
     </article>
@@ -165,7 +174,7 @@ function ProductCard({ product, labels }: { product: Product; labels: Labels }) 
 }
 
 /**
- * Every product, grouped by the industry it serves. A row of four equal group cells sits at the
+ * Every product, grouped by the industry it serves. A row of equal group cells sits at the
  * top; each group opens with its number and name, and its promise travels with its first
  * product.
  */

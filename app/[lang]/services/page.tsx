@@ -65,12 +65,14 @@ export default async function ServicesPage({ params }: Props) {
                           <span className="text-[12px] text-stone">{t.shownIn}</span>
                           <ProductLogo slug={proof.slug} size="sm" />
                         </span>
-                        <span className="max-w-[18ch] text-right text-[13px] text-graphite-ink">
-                          <span className="block font-display text-[24px] text-ink">
-                            {proof.outputs.core.value}
+                        {proof.outputs ? (
+                          <span className="max-w-[18ch] text-right text-[13px] text-graphite-ink">
+                            <span className="block font-display text-[24px] text-ink">
+                              {proof.outputs.core.value}
+                            </span>
+                            {proof.outputs.core.label}
                           </span>
-                          {proof.outputs.core.label}
-                        </span>
+                        ) : null}
                       </SmartLink>
                     ) : null}
                   </Reveal>
