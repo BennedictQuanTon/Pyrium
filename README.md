@@ -30,8 +30,8 @@ Every route exists in English (`/…`) and Vietnamese (`/vi/…`). Pages live in
 | Route | What it holds |
 | --- | --- |
 | `/` | Hero and organizer marquee · the problem for FnB operators (cited, dated) · the core (Agentic, Private, Cost-efficient, Deep Domain) and a comparison table · products grouped by industry · testimonials · working together · founders and where we're going · closing |
-| `/work` | Every product grouped by industry: trailer, who it's for, what it fixes, three outputs, two pilot quotes |
-| `/work/[slug]` | Case study per core product (Weatherise, The Lantern, IGNIS, Unfound) |
+| `/work` | Every product grouped by industry: trailer, who it's for, what it fixes, its outputs and pilot quotes where it has them |
+| `/work/[slug]` | Case study per product; a product without measured results says what is real and what is simulated instead |
 | `/services` | Offer families, six-layer architecture, governance controls, audience, metrics, engagement path, claims policy |
 | `/about` | Brand line and reach, founders, principles, vision and the twelve-month roadmap |
 | `/contact` | Enquiry form, go / no-go criteria, packages and FAQ |

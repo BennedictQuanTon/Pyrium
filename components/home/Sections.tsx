@@ -68,13 +68,13 @@ export function ProductStrip({ products, lang }: { products: Product[]; lang: La
   return (
     <div className="page-width flex flex-col gap-10 md:gap-16">
       <Reveal className="hidden md:block">
-        <ul className="grid grid-cols-2 overflow-hidden rounded-cards bg-ink/[0.07] gap-px md:grid-cols-5">
+        <ul className="grid grid-cols-2 overflow-hidden rounded-cards bg-ink/[0.07] gap-px md:grid-cols-3">
           {products.map((product) => (
             <li key={product.slug} className="bg-fog">
               <SmartLink
                 href={`/work/${product.slug}`}
                 aria-label={product.name}
-                className="logo-cell group flex h-20 items-center justify-center px-4 md:h-36"
+                className="logo-cell group flex h-20 items-center justify-center px-4 md:h-28"
               >
                 <ProductLogo
                   slug={product.slug}

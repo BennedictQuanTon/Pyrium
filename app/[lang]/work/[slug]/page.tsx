@@ -6,6 +6,7 @@ import { PillButton, SmartLink } from "@/components/ui/Primitives";
 import { CaseTabs } from "@/components/work/CaseTabs";
 import { ProductOutputs } from "@/components/work/Metrics";
 import { ProductFrame } from "@/components/work/ProductFrame";
+import { demoLabel } from "@/components/work/ProductGroups";
 import { ProductLogo } from "@/components/work/ProductLogo";
 import { TestimonialDeck } from "@/components/work/TestimonialDeck";
 import { getCopy } from "@/content/copy";
@@ -26,8 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * Case study overview: hero with the film (morphed in from the card) and the three outputs, the
- * story (problem → what we built), then the technical outcomes and two pilot quotes. How the
+ * Case study overview: hero with the film (morphed in from the card) and any measured outputs,
+ * the story (problem → what we built), then the technical outcomes beside the pilot quotes or a
+ * note on what is real and what is simulated. How the
  * product is built lives on its own tab at /work/[slug]/build.
  */
 export default async function CaseStudyPage({ params }: Props) {
@@ -39,7 +41,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const t = copy.caseStudy;
   const meta = [
     { label: t.event, value: product.event },
-    { label: t.with, value: product.organizers },
+    ...(product.organizers ? [{ label: t.with, value: product.organizers }] : []),
     { label: t.when, value: product.period },
     ...(product.team ? [{ label: t.team, value: product.team }] : []),
     ...(product.result ? [{ label: t.result, value: product.result }] : []),
@@ -100,10 +102,12 @@ export default async function CaseStudyPage({ params }: Props) {
                 ))}
               </dl>
               <div className="flex flex-wrap gap-3">
-                <PillButton href={product.demo}>{copy.showcase.tryLive}</PillButton>
-                <PillButton href={product.github} variant="ghost">
-                  {t.source}
-                </PillButton>
+                <PillButton href={product.demo}>{demoLabel(product, copy.showcase)}</PillButton>
+                {product.github ? (
+                  <PillButton href={product.github} variant="ghost">
+                    {t.source}
+                  </PillButton>
+                ) : null}
               </div>
             </div>
           </div>
@@ -111,9 +115,11 @@ export default async function CaseStudyPage({ params }: Props) {
             <CaseTabs slug={product.slug} labels={t.tabs} current="overview" />
           </div>
           <ProductFrame product={product} morph />
-          <Reveal className="glass p-7 md:p-10">
-            <ProductOutputs product={product} labels={copy.showcase} size="lg" />
-          </Reveal>
+          {product.outputs ? (
+            <Reveal className="glass p-7 md:p-10">
+              <ProductOutputs product={product} labels={copy.showcase} size="lg" />
+            </Reveal>
+          ) : null}
         </div>
       </section>
 
@@ -170,19 +176,27 @@ export default async function CaseStudyPage({ params }: Props) {
                 </li>
               ))}
             </ul>
-            <p className="text-[12px] text-stone">{t.outcomesNote}</p>
+            {product.standing ? null : <p className="text-[12px] text-stone">{t.outcomesNote}</p>}
             <PillButton href={`/work/${product.slug}/build`} variant="ghost" className="self-start">
               {t.tabs.build} →
             </PillButton>
           </Reveal>
-          <Reveal delay={1}>
-            <TestimonialDeck
-              quotes={product.testimonials}
-              avatar={product.slug}
-              anonymous={copy.showcase.anonymous}
-              label={copy.showcase.pilot}
-            />
-          </Reveal>
+          {product.testimonials ? (
+            <Reveal delay={1}>
+              <TestimonialDeck
+                quotes={product.testimonials}
+                avatar={product.slug}
+                anonymous={copy.showcase.anonymous}
+                label={copy.showcase.pilot}
+              />
+            </Reveal>
+          ) : null}
+          {product.standing ? (
+            <Reveal delay={1} className="glass flex flex-col gap-4 self-start p-7 md:p-8">
+              <h3 className="eyebrow">{t.standing}</h3>
+              <p className="text-[16px] leading-[1.65] text-graphite-ink">{product.standing}</p>
+            </Reveal>
+          ) : null}
         </div>
       </section>
     </PageTransition>

@@ -31,7 +31,10 @@ export default async function AboutPage({ params }: Props) {
   const copy = getCopy(lang);
   const t = copy.about;
   const pillars = copy.core.pillars;
-  const builtRows = collaborations.map((row) => ({ slug: row.product, partners: row.with }));
+  // The section lights up organizers on the strip, so it lists the products whose organizers are on it.
+  const builtRows = collaborations
+    .filter((row) => row.with.every((name) => organizers.some((entry) => entry.name === name)))
+    .map((row) => ({ slug: row.product, partners: row.with }));
 
   return (
     <PageTransition>

@@ -305,6 +305,10 @@ const en = {
         name: "FnB & Hospitality",
         body: "Restaurants, cafés, tours and venues — faster service, fewer errors, fewer lost bookings.",
       },
+      retail: {
+        name: "Retail & delivery",
+        body: "Brands, shops and carriers — from the first sample to the parcel at the door.",
+      },
       operations: {
         name: "Industrial operations",
         body: "Plants, central kitchens and factories — evidence a manager can sign.",
@@ -312,7 +316,7 @@ const en = {
       trust: { name: "Trust & privacy", body: "Sensitive data that insiders should never see." },
       infrastructure: {
         name: "Cost & infrastructure",
-        body: "Running LLMs for less, on the hardware you already have.",
+        body: "Running LLMs for less on the hardware you already have, and testing a system's design before it's built.",
       },
     },
   },
@@ -320,15 +324,18 @@ const en = {
     builtFor: "Built for",
     solves: "Solves",
     recognition: "Recognition",
+    event: "Event",
     testers: "Tested by",
     saving: "Expected saving",
     core: "Core result",
     pilot: "From the pilot",
     readCase: "Read the case study",
     tryLive: "View demo",
+    visitSite: "Visit the site",
     organisedBy: "Organised by",
     supportedBy: "In collaboration with & supported by",
     more: "Who it's for & pilot feedback",
+    moreAudience: "Who it's for",
     anonymous: "Anonymous",
     est: "est.",
   },
@@ -618,7 +625,7 @@ const en = {
     numbersNote:
       "Product figures come from each project's measured results; tester counts are team-reported.",
     builtEyebrow: "Built with",
-    builtTitle: "Five products, each built in the room with the people who set the bar.",
+    builtTitle: "Products built in the room with the people who set the bar.",
     builtBody:
       "Every product began at an event run by the organizers here. Choose one to see who it was built with.",
     builtWith: "With",
@@ -724,6 +731,7 @@ const en = {
     outcomes: "Under the hood",
     outcomesNote:
       "Measured at the event on the stated test sets and workloads, not on customer data.",
+    standing: "Where it stands",
     next: "Next product",
   },
   closing: {
@@ -1096,6 +1104,10 @@ const vi: Copy = {
         name: "FnB & Dịch vụ lưu trú",
         body: "Nhà hàng, quán cà phê, tour và địa điểm sự kiện — phục vụ nhanh hơn, ít sai sót hơn, ít mất booking hơn.",
       },
+      retail: {
+        name: "Bán lẻ & giao nhận",
+        body: "Thương hiệu, cửa hàng và đơn vị giao hàng — từ mẫu thử đầu tiên đến kiện hàng trước cửa.",
+      },
       operations: {
         name: "Vận hành công nghiệp",
         body: "Nhà máy, bếp trung tâm và xưởng sản xuất — bằng chứng mà quản lý có thể ký duyệt.",
@@ -1106,7 +1118,7 @@ const vi: Copy = {
       },
       infrastructure: {
         name: "Chi phí & hạ tầng",
-        body: "Chạy LLM rẻ hơn, trên chính phần cứng bạn đang có.",
+        body: "Chạy LLM rẻ hơn trên chính phần cứng bạn đang có, và thử thiết kế hệ thống trước khi xây.",
       },
     },
   },
@@ -1114,15 +1126,18 @@ const vi: Copy = {
     builtFor: "Dành cho",
     solves: "Giải quyết",
     recognition: "Ghi nhận",
+    event: "Sự kiện",
     testers: "Người dùng thử",
     saving: "Tiết kiệm dự kiến",
     core: "Kết quả cốt lõi",
     pilot: "Từ đợt thí điểm",
     readCase: "Xem chi tiết dự án",
     tryLive: "Xem demo",
+    visitSite: "Xem trang web",
     organisedBy: "Đơn vị tổ chức",
     supportedBy: "Hợp tác & hỗ trợ bởi",
     more: "Dành cho ai & phản hồi từ pilot",
+    moreAudience: "Dành cho ai",
     anonymous: "Ẩn danh",
     est: "ước tính",
   },
@@ -1426,7 +1441,7 @@ const vi: Copy = {
     numbersNote:
       "Số liệu sản phẩm lấy từ kết quả đo của từng dự án; số người dùng thử do đội báo cáo.",
     builtEyebrow: "Xây cùng",
-    builtTitle: "Năm sản phẩm, mỗi sản phẩm được xây ngay cạnh những đơn vị đặt ra chuẩn mực.",
+    builtTitle: "Những sản phẩm được xây ngay cạnh những đơn vị đặt ra chuẩn mực.",
     builtBody:
       "Mỗi sản phẩm bắt đầu tại một sự kiện do các đơn vị dưới đây tổ chức. Chọn một sản phẩm để xem nó được xây cùng ai.",
     builtWith: "Cùng",
@@ -1533,6 +1548,7 @@ const vi: Copy = {
     outcomes: "Chi tiết kỹ thuật",
     outcomesNote:
       "Đo tại sự kiện trên bộ kiểm thử và khối lượng công việc đã nêu, không phải trên dữ liệu khách hàng.",
+    standing: "Tình trạng hiện tại",
     next: "Sản phẩm tiếp theo",
   },
   closing: {

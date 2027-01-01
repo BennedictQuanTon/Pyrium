@@ -61,7 +61,7 @@ export function BuiltWith({
       className="flex flex-col gap-px overflow-hidden rounded-[28px] bg-ink/[0.07] ring-1 ring-ink/[0.07]"
     >
       <ol
-        className="grid grid-cols-2 gap-px sm:grid-cols-5"
+        className="grid grid-cols-2 gap-px sm:grid-cols-4"
         onPointerLeave={() => setHeld(false)}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setHeld(false);
@@ -72,7 +72,7 @@ export function BuiltWith({
           return (
             <li
               key={row.slug}
-              className="odd:last:col-span-2 sm:odd:last:col-span-1"
+              className="odd:last:col-span-2"
               onPointerEnter={() => {
                 setHeld(true);
                 setActive(index);

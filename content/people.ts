@@ -57,6 +57,9 @@ export const collaborations: { product: ProductSlug; with: string[] }[] = [
   { product: "lantern", with: ["AssemblyAI", "lablab.ai"] },
   { product: "ignis", with: ["AMD", "lablab.ai"] },
   { product: "unfound", with: ["RMIT University", "Tide Foundation"] },
+  { product: "alodi", with: ["Sea / Shopee", "OpenAI"] },
+  { product: "weat", with: ["MoMo"] },
+  { product: "architecturelab", with: ["OpenAI", "Devpost"] },
 ];
 
 /** Products built in partnership rather than at an organizer's event credit the partner instead. */

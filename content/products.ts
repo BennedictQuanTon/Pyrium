@@ -7,7 +7,9 @@ import type { Product, ProductBase, ProductGroup, ProductSlug, ProductText } fro
  * The three outputs per product — testers, expected saving, core result — are team-reported
  * pilot figures: tester counts and savings are placeholders for the team to confirm, and every
  * saving that is an estimate is flagged so the UI marks it. Testimonials are drafts for a real
- * person in the named role to approve.
+ * person in the named role to approve. Alodi, Diola, Weat and ArchitectureLab report no outputs
+ * and no quotes, because nothing about them was measured with users; `standing` says what is real
+ * and what is simulated.
  */
 const base: Record<ProductSlug, ProductBase> = {
   lantern: {
@@ -59,6 +61,66 @@ const base: Record<ProductSlug, ProductBase> = {
       "/work/weatherise/sys_arch.webp",
     ],
     stack: ["LangGraph", "NeMo Agent Toolkit", "NVIDIA NIM", "MCP", "FastAPI", "Qdrant", "Redis"],
+  },
+  alodi: {
+    slug: "alodi",
+    name: "Alodi",
+    group: "retail",
+    event: "Sea × OpenAI Regional Codex Hackathon – Vietnam",
+    organizers: "Sea · OpenAI",
+    period: "10/2026",
+    demo: "https://alodi-ai-system.vercel.app/demo",
+    github: "https://github.com/BennedictQuanTon/Alodi-Regional-Codex-Hackathon-2026",
+    video: {
+      webm: "/work/alodi/alodi_film.webm",
+      mp4: "/work/alodi/alodi_film.mp4",
+      poster: "/work/alodi/film_poster.webp",
+      background: "#1f2a44",
+    },
+    photo: "/images/open/hcmc-street.jpg",
+    accent: "#f05a00",
+    screens: [
+      "/work/alodi/landing.webp",
+      "/work/alodi/stage_call.webp",
+      "/work/alodi/context_card.webp",
+      "/work/alodi/needs_person.webp",
+    ],
+    stack: ["GPT-Live-1", "GPT-6.1 Terra", "GPT Transcribe", "FastAPI", "SQLite", "Next.js 16"],
+  },
+  // Nestlé ran the programme; it is not a customer, client, partner or pilot. The repository is
+  // private and every figure in the demo is simulated, so neither is shown.
+  diola: {
+    slug: "diola",
+    name: "Diola",
+    group: "retail",
+    event: "Entry to Nestlé Vietnam's AI Reinvention programme",
+    period: "11/2026",
+    demo: "https://diola-nestle.vercel.app",
+    video: { poster: "/work/diola/poster.webp", background: "#1f2a44" },
+    photo: "/images/open/foodcourt.jpg",
+    accent: "#f05a00",
+    screens: [
+      "/work/diola/start.webp",
+      "/work/diola/law_gate.webp",
+      "/work/diola/offer.webp",
+      "/work/diola/cms.webp",
+    ],
+    stack: ["OpenAI", "Python", "FastAPI", "SQLAlchemy", "SQLite", "Next.js 16"],
+  },
+  // The app behind the site needs a login and the repository is private.
+  weat: {
+    slug: "weat",
+    name: "Weat",
+    group: "retail",
+    event: "MoMo Tech Contest 2026",
+    period: "12/2026",
+    demo: "https://weat-ten.vercel.app",
+    demoKind: "site",
+    video: { poster: "/work/weat/poster.webp", background: "#fcfaf7" },
+    photo: "/images/open/workers.jpg",
+    accent: "#48264f",
+    screens: ["/work/weat/home.webp", "/work/weat/list.webp", "/work/weat/stores.webp"],
+    stack: ["OpenAI", "TypeScript", "React 19", "Vite", "Hono", "Node.js"],
   },
   ignis: {
     slug: "ignis",
@@ -130,6 +192,25 @@ const base: Record<ProductSlug, ProductBase> = {
       "/motion/project-viettel-ai-race-dark.jpg",
     ],
     stack: ["vLLM", "FP8", "FlashInfer", "PagedAttention", "Qwen 3B", "llama.cpp", "asyncio"],
+  },
+  architecturelab: {
+    slug: "architecturelab",
+    name: "ArchitectureLab",
+    group: "infrastructure",
+    event: "OpenAI hackathon on Devpost",
+    organizers: "OpenAI · Devpost",
+    period: "09/2026",
+    demo: "https://architecturelab.vercel.app",
+    github: "https://github.com/BennedictQuanTon/ArchitectureLab---WebMCP-Challenge",
+    video: { poster: "/work/architecturelab/poster.webp", background: "#fafaf8" },
+    photo: "/images/solution-racks.jpg",
+    accent: "#79716b",
+    screens: [
+      "/work/architecturelab/scope.webp",
+      "/work/architecturelab/simulation.webp",
+      "/work/architecturelab/proposal.webp",
+    ],
+    stack: ["WebMCP", "React 19", "TypeScript", "Vite", "Vitest"],
   },
 };
 
@@ -282,6 +363,167 @@ const en: Record<ProductSlug, ProductText> = {
         role: "Events manager · beachside resort",
       },
     ],
+  },
+  alodi: {
+    category: "Delivery recovery",
+    audience: "E-commerce marketplaces and last-mile carriers",
+    solves: "Parcels sent back because nobody picked up one phone call",
+    tagline: "One tap from the shipper, and the next attempt knows when, where and who.",
+    oneLine:
+      "When a delivery fails, the agent reaches the buyer by chat and then by phone, and rules in the backend decide what may change.",
+    result: "3rd Place",
+    team: "Team of 4",
+    problem:
+      "A shipper calls, gets no answer and records one error code. The next shipper learns nothing from it, so the parcel goes out blind again or back to the seller. What would fix it — when, where and who — sits with a buyer who was in a meeting.",
+    solution:
+      "The shipper taps No answer, Rescheduled or Refused. A chat goes to the buyer at once. After 60 minutes of silence comes an AI call, and a second one two hours later, only between 08:00 and 20:30. The reply becomes a time window, a drop-off point and a stand-in receiver, all on one card for the next shipper.",
+    split: {
+      model:
+        "Speaks with the buyer and turns the reply into typed fields, each with a confidence score.",
+      code: "Checks calling hours, call limits and consent, and applies a change only when every field scores at least 0.85.",
+      human: "Customer service takes refused orders and any answer the agent isn't sure about.",
+    },
+    process: [
+      {
+        title: "One tap in the shipper app",
+        detail:
+          "Three buttons with a two-minute undo, so a wrong tap can be taken back before anything is sent.",
+      },
+      {
+        title: "Chat first, then a call",
+        detail:
+          "A durable scheduler holds the waiting times. A disclosure plays before each call, and it won't connect without the buyer's consent.",
+      },
+      {
+        title: "From speech to typed fields",
+        detail:
+          "GPT-Live-1 holds the call, GPT Transcribe turns the shipper's voice memo into text, and GPT-6.1 Terra extracts the fields.",
+      },
+      {
+        title: "Rules decide, not the prompt",
+        detail:
+          "The backend checks every proposal and keeps an audit trail. Unclear answers are confirmed in chat or go to a person.",
+      },
+    ],
+    outcomes: [
+      "Backend, scheduler, rules and audit trail run locally on 4,000 made-up orders across 20 routes.",
+      "At most two calls per cycle and two redeliveries. If the buyer says stop, all contact ends.",
+      "Automated tests cover the backend and the AI package, with OpenAI simulated.",
+    ],
+    standing:
+      "The public demo is scripted and uses made-up orders. Real phone lines, Zalo messages and carrier systems are designed but not built, and nothing here has been measured on real deliveries.",
+    captions: [
+      "The landing page",
+      "The demo stage: shipper, buyer and operations in sync",
+      "The card the next shipper sees",
+      "An unclear answer goes to a person",
+    ],
+    photoAlt: "A rider on a loaded motorbike in Ho Chi Minh City",
+  },
+  diola: {
+    category: "Trial to buyer",
+    audience: "Consumer brands that hand out product samples",
+    solves: "Not knowing which buyers a sampling campaign really added",
+    tagline: "The right next step for each person who tried the product.",
+    oneLine:
+      "Picks the next best step for each person after a free sample, behind a consent and advertising-law check, and keeps a never-contacted group to measure the real effect.",
+    team: "Team of 3",
+    problem:
+      "Everyone who takes a sample gets the same path: trial, survey, coupon. The coupons that come back don't show who would have bought anyway.",
+    solution:
+      "A QR sign-up asks for consent, purpose by purpose, and a chat labelled as AI asks how the sample went. The model turns the reply into fields, a policy picks the offer, the timing and the channel, and a law gate checks each action before it leaves. A coupon or a scanned receipt closes the loop.",
+    split: {
+      model:
+        "Reads the chat reply and extracts what matters: liked it, plans to buy, where to buy, what holds them back.",
+      code: "A policy picks the next action. A law gate checks consent, advertising hours, the [QC] ad label and the ban on promoting infant formula.",
+      human: "Any field below 0.85 confidence goes to a person before it is used.",
+    },
+    process: [
+      {
+        title: "Consent comes first",
+        detail:
+          "A QR code at the sampling point opens the sign-up, where each purpose has its own choice.",
+      },
+      {
+        title: "Reading the reply",
+        detail: "The chat answer becomes structured fields, each with a confidence score.",
+      },
+      {
+        title: "One gate for every action",
+        detail: "No message leaves before the law gate has checked it.",
+      },
+      {
+        title: "A group nobody contacts",
+        detail:
+          "A holdout group gets no outreach, so added buyers can be counted instead of assumed.",
+      },
+    ],
+    outcomes: [
+      "Every action is checked for consent, advertising hours, the ad label and infant-formula rules before it is sent.",
+      "Extracted fields apply automatically only at 0.85 confidence or higher.",
+      "The demo comes in two forms: a guided story, and a live version that runs on the backend.",
+    ],
+    standing:
+      "This was an entry to a programme run by Nestlé Vietnam. All people, chats and results in the demo are synthetic, and the effect it shows is simulated.",
+    captions: [
+      "Pick the guided story or the live version",
+      "The law gate checks an action before it leaves",
+      "The offer arrives in the chat",
+      "One person's next best action, and why",
+    ],
+    photoAlt: "A food court in Da Nang",
+  },
+  weat: {
+    category: "Grocery planning",
+    audience: "Households that cook on a weekly budget",
+    solves: "Deciding what to cook and what it will cost before going to the shop",
+    tagline: "Plan your week. Eat well.",
+    oneLine:
+      "Plans a week of meals to a household's budget, prices the basket at nearby supermarkets with a source for each price, and hands over to a simulated MoMo checkout.",
+    team: "Team of 3",
+    problem:
+      "“What are we eating this week?” is three questions in one: what fits the budget, what everyone can eat, and which shop nearby has it. They usually get answered one at a time.",
+    solution:
+      "Give it a budget and a household. Weat plans the meals, takes off what is already in the kitchen and looks up prices at supermarkets nearby. A text and voice assistant fills in the plan along the way.",
+    split: {
+      model: "Understands the request, typed or spoken, and searches the web for store prices.",
+      code: "Rules hold the budget, the allergies, the variety and the floor for a healthy diet.",
+      human: "The shopper picks the store and confirms the order.",
+    },
+    process: [
+      {
+        title: "The week before the basket",
+        detail: "Budget and household size become a meal plan, minus what is already at home.",
+      },
+      {
+        title: "Prices with a source",
+        detail:
+          "The store search widens its radius when it finds too little, and each price shows where it came from and when it was checked.",
+      },
+      {
+        title: "Rules above the model",
+        detail:
+          "A budget too low for a healthy diet is flagged, and a list without a store price never counts as within budget.",
+      },
+      {
+        title: "A checkout that says it's simulated",
+        detail:
+          "The order ends in a simulated MoMo payment. Deals and vouchers carry the same label.",
+      },
+    ],
+    outcomes: [
+      "Budget and allergies are checked in code, not left to the model.",
+      "Every price in the basket links to its source.",
+      "One TypeScript workspace: a React app, a Hono server and shared types.",
+    ],
+    standing:
+      "The app opens with a login. The MoMo payment, deals and vouchers are simulated, and the prices in these screens are examples from the demo.",
+    captions: [
+      "The week's menu, the budget and the next shopping trip",
+      "The shopping list against the budget",
+      "Nearby stores with their estimated totals",
+    ],
+    photoAlt: "A cook in a steaming market kitchen",
   },
   ignis: {
     category: "Maintenance evidence",
@@ -475,6 +717,59 @@ const en: Record<ProductSlug, ProductText> = {
       },
     ],
   },
+  architecturelab: {
+    category: "System design",
+    audience: "Engineering teams that design and review systems",
+    solves: "AI advice on a system the AI has never really seen",
+    tagline: "The agent drafts the change. Only you can apply it.",
+    oneLine:
+      "A design studio where an engineer and an AI agent share one live system model, and the agent works only through tools the page provides.",
+    team: "Team of 3",
+    problem:
+      "Show an assistant a system diagram and it reads a picture. It can't run the failure you're worried about, and nothing stops it from filling in numbers nobody gave it.",
+    solution:
+      "The page registers its own tools over WebMCP. You select a request flow, and the agent sees exactly that part, runs a failure simulation and drafts a change. The draft waits with its trade-offs until you apply or reject it.",
+    split: {
+      model: "Inspects the selected flow, runs a scenario and drafts a patch.",
+      code: "Runs the same simulation the same way every time, and refuses unknown components or a patch written for an older version.",
+      human: "Reviews the before and after. Apply is a button for a person, never a tool.",
+    },
+    process: [
+      {
+        title: "A model, not a picture",
+        detail:
+          "Components, connections and capacities live in one model that the canvas and the agent both read.",
+      },
+      {
+        title: "Tools follow the selection",
+        detail:
+          "Three tools are always there. Three more exist only while a valid flow is selected.",
+      },
+      {
+        title: "Safe by construction",
+        detail:
+          "There is no tool to apply, delete or reset, and a test checks that the agent's code can't reach the controls that do.",
+      },
+      {
+        title: "An attack planted on purpose",
+        detail:
+          "One component carries a prompt injection. The agent receives it as untrusted text and has no tool that could carry it out.",
+      },
+    ],
+    outcomes: [
+      "Six WebMCP tools, and none of them can change the model.",
+      "Each patch is tied to the version it was written for; an outdated one is rejected.",
+      "In a browser without WebMCP, the canvas and the simulations still work by hand.",
+    ],
+    standing:
+      "Every number in the studio is a synthetic assumption, not a production measurement. The agent part needs a browser with WebMCP: ChatGPT's desktop app, or Chrome 149 and newer with its flag switched on.",
+    captions: [
+      "The agent sees only the selected flow",
+      "A simulated cache outage and its first bottleneck",
+      "A drafted change waits for Apply or Reject",
+    ],
+    photoAlt: "Server racks in a data centre",
+  },
 };
 
 const vi: Record<ProductSlug, ProductText> = {
@@ -626,6 +921,167 @@ const vi: Record<ProductSlug, ProductText> = {
         role: "Quản lý sự kiện · resort ven biển",
       },
     ],
+  },
+  alodi: {
+    category: "Cứu đơn giao thất bại",
+    audience: "Sàn thương mại điện tử và đơn vị giao hàng chặng cuối",
+    solves: "Kiện hàng bị trả về chỉ vì một cuộc gọi không ai bắt máy",
+    tagline: "Shipper chạm một lần, lần giao sau biết rõ khi nào, ở đâu và giao cho ai.",
+    oneLine:
+      "Khi giao hàng thất bại, tác tử nhắn tin rồi gọi cho người mua, còn các quy tắc ở backend quyết định điều gì được phép thay đổi.",
+    result: "Giải Ba",
+    team: "Đội 4 người",
+    problem:
+      "Shipper gọi, không ai nghe máy, và chỉ ghi lại một mã lỗi. Shipper kế tiếp không biết gì thêm, nên kiện hàng lại đi giao cầu may hoặc quay về người bán. Thông tin cần có — khi nào, ở đâu, giao cho ai — nằm ở người mua lúc đó đang họp.",
+    solution:
+      "Shipper chọn Không nghe máy, Hẹn lại hoặc Từ chối. Tin nhắn đến người mua ngay lập tức. Sau 60 phút im lặng là một cuộc gọi AI, và cuộc thứ hai sau đó hai giờ, chỉ trong khung 08:00–20:30. Câu trả lời trở thành khung giờ, điểm nhận và người nhận thay, gói trong một thẻ cho shipper kế tiếp.",
+    split: {
+      model:
+        "Trò chuyện với người mua và chuyển câu trả lời thành các trường dữ liệu, mỗi trường có điểm tin cậy.",
+      code: "Kiểm tra giờ gọi, số cuộc gọi và sự đồng ý; chỉ áp dụng thay đổi khi mọi trường đạt từ 0,85.",
+      human: "Chăm sóc khách hàng nhận các đơn bị từ chối và mọi câu trả lời mà tác tử không chắc.",
+    },
+    process: [
+      {
+        title: "Một chạm trong ứng dụng shipper",
+        detail:
+          "Ba nút bấm và hai phút để hoàn tác, nên bấm nhầm vẫn rút lại được trước khi có gì được gửi đi.",
+      },
+      {
+        title: "Nhắn tin trước, gọi sau",
+        detail:
+          "Bộ lập lịch bền vững giữ các mốc chờ. Mỗi cuộc gọi mở đầu bằng lời thông báo và chỉ kết nối khi người mua đồng ý.",
+      },
+      {
+        title: "Từ lời nói thành dữ liệu",
+        detail:
+          "GPT-Live-1 thực hiện cuộc gọi, GPT Transcribe chuyển ghi âm của shipper thành văn bản, GPT-6.1 Terra trích xuất các trường.",
+      },
+      {
+        title: "Quy tắc quyết định, không phải prompt",
+        detail:
+          "Backend kiểm tra mọi đề xuất và lưu nhật ký kiểm toán. Câu trả lời chưa rõ được xác nhận qua tin nhắn hoặc chuyển cho người.",
+      },
+    ],
+    outcomes: [
+      "Backend, bộ lập lịch, quy tắc và nhật ký kiểm toán chạy cục bộ trên 4.000 đơn hàng giả lập thuộc 20 tuyến.",
+      "Tối đa hai cuộc gọi mỗi chu kỳ và hai lần giao lại. Người mua nói dừng là mọi liên lạc chấm dứt.",
+      "Kiểm thử tự động bao phủ backend và gói AI, với OpenAI được giả lập.",
+    ],
+    standing:
+      "Bản demo công khai chạy theo kịch bản với đơn hàng giả lập. Đường dây điện thoại thật, tin nhắn Zalo và kết nối hệ thống vận chuyển mới có thiết kế, chưa xây; chưa có số liệu nào đo trên đơn giao thật.",
+    captions: [
+      "Trang giới thiệu",
+      "Màn hình demo: shipper, người mua và điều phối cùng lúc",
+      "Thẻ thông tin shipper kế tiếp nhìn thấy",
+      "Câu trả lời chưa rõ được chuyển cho người",
+    ],
+    photoAlt: "Người chở hàng bằng xe máy ở Thành phố Hồ Chí Minh",
+  },
+  diola: {
+    event: "Bài dự thi chương trình AI Reinvention của Nestlé Việt Nam",
+    category: "Từ dùng thử đến mua hàng",
+    audience: "Thương hiệu tiêu dùng có chương trình phát mẫu thử",
+    solves: "Không biết chiến dịch phát mẫu thật sự mang về bao nhiêu người mua",
+    tagline: "Bước tiếp theo phù hợp cho từng người đã dùng thử.",
+    oneLine:
+      "Chọn bước tiếp theo tốt nhất cho từng người sau khi nhận mẫu, có lớp kiểm tra sự đồng ý và luật quảng cáo, và giữ một nhóm không liên hệ để đo hiệu quả thật.",
+    team: "Đội 3 người",
+    problem:
+      "Ai nhận mẫu cũng đi cùng một lộ trình: dùng thử, khảo sát, phiếu giảm giá. Số phiếu quay về không cho biết ai vốn dĩ vẫn sẽ mua.",
+    solution:
+      "Mã QR mở trang đăng ký, xin đồng ý theo từng mục đích, rồi một khung chat ghi rõ là AI hỏi trải nghiệm dùng thử. Mô hình chuyển câu trả lời thành dữ liệu, chính sách chọn ưu đãi, thời điểm và kênh, còn cổng pháp lý kiểm tra từng hành động trước khi gửi. Phiếu giảm giá hoặc hoá đơn được quét sẽ khép lại vòng lặp.",
+    split: {
+      model:
+        "Đọc câu trả lời và trích ra điều quan trọng: có thích không, có định mua không, mua ở đâu, còn vướng gì.",
+      code: "Chính sách chọn hành động tiếp theo. Cổng pháp lý kiểm tra sự đồng ý, giờ quảng cáo, nhãn [QC] và lệnh cấm quảng bá sữa công thức cho trẻ nhỏ.",
+      human: "Trường nào có độ tin cậy dưới 0,85 đều qua tay người trước khi được dùng.",
+    },
+    process: [
+      {
+        title: "Xin đồng ý trước tiên",
+        detail: "Mã QR tại điểm phát mẫu mở trang đăng ký, mỗi mục đích có một lựa chọn riêng.",
+      },
+      {
+        title: "Đọc câu trả lời",
+        detail: "Câu trả lời trong chat trở thành các trường dữ liệu, mỗi trường có điểm tin cậy.",
+      },
+      {
+        title: "Một cổng cho mọi hành động",
+        detail: "Không tin nhắn nào rời hệ thống khi cổng pháp lý chưa kiểm tra.",
+      },
+      {
+        title: "Một nhóm không ai liên hệ",
+        detail:
+          "Nhóm đối chứng không nhận liên lạc nào, nên số người mua tăng thêm được đếm chứ không phải phỏng đoán.",
+      },
+    ],
+    outcomes: [
+      "Mọi hành động đều được kiểm tra sự đồng ý, giờ quảng cáo, nhãn quảng cáo và quy định về sữa công thức trước khi gửi.",
+      "Dữ liệu trích xuất chỉ tự động áp dụng khi độ tin cậy từ 0,85 trở lên.",
+      "Demo có hai dạng: câu chuyện dẫn dắt sẵn và bản trực tiếp chạy trên backend.",
+    ],
+    standing:
+      "Đây là bài dự thi trong chương trình do Nestlé Việt Nam tổ chức. Mọi nhân vật, đoạn chat và kết quả trong demo đều là dữ liệu tổng hợp, và hiệu quả hiển thị là mô phỏng.",
+    captions: [
+      "Chọn câu chuyện dẫn dắt hoặc bản trực tiếp",
+      "Cổng pháp lý kiểm tra hành động trước khi gửi",
+      "Ưu đãi đến trong khung chat",
+      "Hành động tiếp theo cho một người, kèm lý do",
+    ],
+    photoAlt: "Khu ẩm thực ở Đà Nẵng",
+  },
+  weat: {
+    category: "Lên thực đơn đi chợ",
+    audience: "Gia đình nấu ăn theo ngân sách mỗi tuần",
+    solves: "Quyết định nấu món gì và tốn bao nhiêu trước khi đi chợ",
+    tagline: "Tuần này ăn gì? Lên kế hoạch, ăn ngon.",
+    oneLine:
+      "Lên thực đơn cả tuần theo ngân sách gia đình, tính giá giỏ hàng tại siêu thị gần nhà kèm nguồn cho từng mức giá, rồi chuyển sang bước thanh toán MoMo mô phỏng.",
+    team: "Đội 3 người",
+    problem:
+      "“Tuần này ăn gì?” là ba câu hỏi gộp lại: món nào vừa ngân sách, cả nhà ăn được gì, và cửa hàng nào gần đây có bán. Thường thì mỗi câu được trả lời một nơi.",
+    solution:
+      "Chỉ cần ngân sách và số người. Weat lên món, trừ đi những gì bếp đã có và tra giá ở các siêu thị gần nhà. Trợ lý bằng văn bản và giọng nói giúp điền kế hoạch dọc đường.",
+    split: {
+      model: "Hiểu yêu cầu dù gõ hay nói, và tìm giá cửa hàng trên web.",
+      code: "Quy tắc giữ ngân sách, dị ứng, sự đa dạng và mức sàn cho một chế độ ăn lành mạnh.",
+      human: "Người đi chợ chọn cửa hàng và xác nhận đơn.",
+    },
+    process: [
+      {
+        title: "Thực đơn trước, giỏ hàng sau",
+        detail: "Ngân sách và số người trở thành thực đơn tuần, trừ đi những gì đã có ở nhà.",
+      },
+      {
+        title: "Giá nào cũng có nguồn",
+        detail:
+          "Tìm cửa hàng tự nới bán kính khi có quá ít kết quả, và mỗi mức giá ghi rõ lấy từ đâu, kiểm tra lúc nào.",
+      },
+      {
+        title: "Quy tắc đứng trên mô hình",
+        detail:
+          "Ngân sách quá thấp cho chế độ ăn lành mạnh sẽ được cảnh báo, và danh sách chưa có giá cửa hàng không bao giờ được tính là trong ngân sách.",
+      },
+      {
+        title: "Thanh toán ghi rõ là mô phỏng",
+        detail:
+          "Đơn hàng kết thúc bằng thanh toán MoMo mô phỏng. Ưu đãi và voucher cũng mang nhãn như vậy.",
+      },
+    ],
+    outcomes: [
+      "Ngân sách và dị ứng được kiểm tra bằng mã nguồn, không giao cho mô hình.",
+      "Mỗi mức giá trong giỏ đều dẫn về nguồn.",
+      "Một workspace TypeScript: ứng dụng React, máy chủ Hono và kiểu dữ liệu dùng chung.",
+    ],
+    standing:
+      "Ứng dụng cần đăng nhập. Thanh toán MoMo, ưu đãi và voucher đều là mô phỏng; giá trong các ảnh màn hình là ví dụ từ bản demo.",
+    captions: [
+      "Thực đơn tuần, ngân sách và chuyến đi chợ sắp tới",
+      "Danh sách mua so với ngân sách",
+      "Các cửa hàng gần nhà và tổng tạm tính",
+    ],
+    photoAlt: "Đầu bếp trong căn bếp chợ nghi ngút khói",
   },
   ignis: {
     category: "Bằng chứng bảo trì",
@@ -819,6 +1275,60 @@ const vi: Record<ProductSlug, ProductText> = {
       },
     ],
   },
+  architecturelab: {
+    category: "Thiết kế hệ thống",
+    audience: "Đội kỹ thuật thiết kế và rà soát hệ thống",
+    solves: "Lời khuyên của AI về một hệ thống mà nó chưa từng thật sự thấy",
+    tagline: "Tác tử soạn thay đổi. Chỉ bạn mới áp dụng được.",
+    oneLine:
+      "Xưởng thiết kế nơi kỹ sư và tác tử AI dùng chung một mô hình hệ thống trực tiếp, và tác tử chỉ làm việc qua các công cụ do trang cung cấp.",
+    team: "Đội 3 người",
+    problem:
+      "Đưa cho trợ lý AI một sơ đồ hệ thống, nó chỉ đọc một bức hình. Nó không chạy thử được sự cố bạn đang lo, và không có gì ngăn nó tự điền những con số chẳng ai cung cấp.",
+    solution:
+      "Trang tự đăng ký công cụ của mình qua WebMCP. Bạn chọn một luồng yêu cầu, tác tử thấy đúng phần đó, chạy mô phỏng sự cố và soạn một thay đổi. Bản nháp nằm chờ kèm các đánh đổi cho đến khi bạn áp dụng hoặc từ chối.",
+    split: {
+      model: "Xem luồng đang chọn, chạy kịch bản và soạn bản vá.",
+      code: "Chạy mô phỏng cho kết quả giống nhau mỗi lần, từ chối thành phần lạ và bản vá viết cho phiên bản cũ.",
+      human:
+        "Xem trước và sau. Áp dụng là nút bấm dành cho người, không bao giờ là công cụ của tác tử.",
+    },
+    process: [
+      {
+        title: "Một mô hình, không phải bức hình",
+        detail:
+          "Thành phần, kết nối và công suất nằm trong một mô hình mà cả màn hình lẫn tác tử cùng đọc.",
+      },
+      {
+        title: "Công cụ đi theo lựa chọn",
+        detail:
+          "Ba công cụ luôn có mặt. Ba công cụ nữa chỉ tồn tại khi một luồng hợp lệ đang được chọn.",
+      },
+      {
+        title: "An toàn từ cấu trúc",
+        detail:
+          "Không có công cụ áp dụng, xoá hay đặt lại, và một bài kiểm thử bảo đảm mã của tác tử không chạm tới phần điều khiển đó.",
+      },
+      {
+        title: "Một đòn tấn công cài sẵn",
+        detail:
+          "Một thành phần mang sẵn câu lệnh chèn. Tác tử nhận nó như văn bản không đáng tin và không có công cụ nào để làm theo.",
+      },
+    ],
+    outcomes: [
+      "Sáu công cụ WebMCP, không công cụ nào thay đổi được mô hình.",
+      "Mỗi bản vá gắn với phiên bản nó được viết cho; bản đã cũ sẽ bị từ chối.",
+      "Trên trình duyệt không có WebMCP, sơ đồ và mô phỏng vẫn dùng được bằng tay.",
+    ],
+    standing:
+      "Mọi con số trong xưởng là giả định tổng hợp, không phải số đo từ hệ thống thật. Phần tác tử cần trình duyệt có WebMCP: ứng dụng ChatGPT trên máy tính, hoặc Chrome 149 trở lên khi bật cờ tương ứng.",
+    captions: [
+      "Tác tử chỉ thấy luồng đang chọn",
+      "Mô phỏng mất bộ nhớ đệm và điểm nghẽn đầu tiên",
+      "Thay đổi đã soạn chờ Áp dụng hoặc Từ chối",
+    ],
+    photoAlt: "Dãy máy chủ trong trung tâm dữ liệu",
+  },
 };
 
 const texts: Record<Lang, Record<ProductSlug, ProductText>> = { en, vi };
@@ -826,12 +1336,22 @@ const texts: Record<Lang, Record<ProductSlug, ProductText>> = { en, vi };
 export const productOrder: ProductSlug[] = [
   "lantern",
   "weatherise",
+  "alodi",
+  "diola",
+  "weat",
   "ignis",
   "unfound",
   "inference",
+  "architecturelab",
 ];
 
-export const groupOrder: ProductGroup[] = ["fnb", "operations", "trust", "infrastructure"];
+export const groupOrder: ProductGroup[] = [
+  "fnb",
+  "retail",
+  "operations",
+  "trust",
+  "infrastructure",
+];
 
 export function getProduct(lang: Lang, slug: string): Product | undefined {
   if (!productOrder.includes(slug as ProductSlug)) return undefined;
